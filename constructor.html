@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FUCKOFF</title>
+
+<style>
+@font-face {
+    font-family: 'Bradthen';
+    src: url('src/Bradthen.otf') format('opentype');
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* внешний контейнер */
+.wrapper {
+    padding: 20px;
+}
+
+/* карточка */
+.container {
+    text-align: center;
+    background-color: #000000;
+    border-radius: 0px;
+    padding: 20px 20px 15px;
+    width: fit-content;
+
+    font-family: 'Bradthen', sans-serif;
+}
+
+/* текст */
+.favorite {
+    color: #4b4b4b;
+    transform: scaleX(2);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.artist {
+    color: #bfbfbf;
+    transform: scaleX(2);
+    letter-spacing: 4px;
+    font-size: 48px;
+    line-height: 1;
+}
+
+.song {
+    color: #ffffff;
+    transform: scaleX(2);
+    letter-spacing: 4px;
+    font-size: 56px;
+    margin-bottom: 10px;
+}
+
+/* бары */
+#bars {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 2px;
+    height: 35px;
+}
+
+.bar {
+    width: 3px;
+    height: 3px;
+    background: #e6e6e6;
+    transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+/* гифка */
+img {
+    width: 400px;
+
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="container">
+        <div class="favorite">MY FAVORITE SONG</div>
+        <div class="artist">MESHUGGAH</div>
+        <div class="song">BLEED</div>
+
+        <div id="bars"></div>
+
+        <img src="src/headbang.gif">
+    </div>
+</div>
+
+<script>
+const barsContainer = document.getElementById("bars");
+const gif = document.querySelector("img");
+
+gif.onload = () => {
+    const barWidth = 3;
+    const gap = 2;
+    const totalBarWidth = barWidth + gap;
+
+    const containerWidth = gif.clientWidth;
+    const barCount = Math.floor(containerWidth / totalBarWidth);
+
+    for (let i = 0; i < barCount; i++) {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        barsContainer.appendChild(bar);
+    }
+
+    startAnimation();
+};
+
+function startAnimation() {
+    let lastUpdate = 0;
+    const interval = 80;
+
+    function animate(timestamp) {
+        if (timestamp - lastUpdate > interval) {
+            const bars = document.querySelectorAll(".bar");
+
+            bars.forEach(bar => {
+                const height = Math.random() * 30 + 3;
+                bar.style.height = height + "px";
+                bar.style.opacity = Math.random() * 0.7 + 0.3;
+            });
+
+            lastUpdate = timestamp;
+        }
+        requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
