@@ -54,7 +54,7 @@
 ##
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=qc98u-eGzlc">
+  <a href="https://www.youtube.com/watch?v=-bxDhDVEKUk">
     <img src="src/card.gif"/>
   </a>
 </p>
